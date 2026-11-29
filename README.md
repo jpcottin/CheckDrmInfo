@@ -54,7 +54,7 @@ An Android app that probes which DRM (Digital Rights Management) systems are pre
 
 For Widevine, the app additionally reports:
 - Security level (L1 / L2 / L3)
-- HDCP output level
+- HDCP level: the one negotiated with the displays connected now, and the maximum the device can reach
 - CDM vendor string
 - CDM version
 - System ID (the OEMCrypto build the keys are provisioned for, the number a service's device list allows or revokes)
@@ -66,7 +66,7 @@ With TalkBack, each scheme is one stop that reads its status, name and details t
 the **Device Info** and **DRM Support** titles are headings to jump between.
 
 The app scans once at launch; the **rescan** action in the app bar probes everything again.
-The HDCP level follows the displays connected at the time of the scan, so rescan after plugging
+The current HDCP level follows the displays connected at the time of the scan, so rescan after plugging
 a screen in (or unplugging it) instead of relaunching the app.
 
 Any other DRM plugin the platform reports (`MediaDrm.getSupportedCryptoSchemes`) is listed after

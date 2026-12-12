@@ -21,13 +21,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug
+        run: bash .github/scripts/gradle-retry.sh assembleDebug
 
       - name: Run unit tests
-        run: ./gradlew test
+        run: bash .github/scripts/gradle-retry.sh test
 
       - name: Validate Compose Preview Screenshots
-        run: ./gradlew :app:validateDebugScreenshotTest
+        run: bash .github/scripts/gradle-retry.sh :app:validateDebugScreenshotTest
 
       - name: Upload screenshot test report on failure
         if: failure()
@@ -37,7 +37,7 @@ jobs:
           path: app/build/reports/screenshotTest/preview/debug/
 
       - name: Run lint
-        run: ./gradlew lintDebug
+        run: bash .github/scripts/gradle-retry.sh lintDebug
 
       - name: Upload lint report
         if: always()

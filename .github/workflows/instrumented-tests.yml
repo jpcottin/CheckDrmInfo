@@ -113,6 +113,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # The APKs are built before the emulator boots: a dependency download
+      # that fails (Maven Central answering 429, a plugin the Gradle portal
+      # fails to serve) is retried by gradle-retry.sh instead of failing the
+      # leg after the boot; connectedDebugAndroidTest then finds them up to
+      # date.
+      - name: Build the app and test APKs
+        run: bash .github/scripts/gradle-retry.sh assembleDebug assembleDebugAndroidTest
+
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -410,7 +418,7 @@ jobs:
             "ndk;29.0.14206865" 2>&1 | tail -3
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: bash .github/scripts/gradle-retry.sh assembleDebug --no-daemon
 
       # The runner image ships an outdated avdmanager that writes target=android-0
       # for minor-versioned packages (android-37.x); the emulator clamps that to
@@ -688,7 +696,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: bash .github/scripts/gradle-retry.sh assembleDebug --no-daemon
 
       - name: Install Android CLI
         run: |
